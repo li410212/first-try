@@ -3,35 +3,717 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>李子杰的个人主页</title>
+  <meta name="description" content="李子杰的个人学习主页：记录网络安全、CTF、Web 开发与编程基础的学习过程。" />
+  <title>李子杰的安全学习站</title>
   <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111a31;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text: #eef4ff;
+      --muted: #aebbd4;
+      --primary: #66d9ef;
+      --primary-2: #7c8cff;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      --radius: 20px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f8ff;
+      --bg-soft: #ffffff;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(30, 58, 138, 0.12);
+      --text: #172033;
+      --muted: #5d6b82;
+      --shadow: 0 18px 45px rgba(30, 58, 138, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-      background: #0b1020;
-      color: #eef4ff;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(102, 217, 239, 0.18), transparent 30rem),
+        radial-gradient(circle at 88% 18%, rgba(124, 140, 255, 0.20), transparent 32rem),
+        var(--bg);
       line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    .wrap { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0; }
-    h1 { font-size: 42px; margin: 0 0 16px; }
-    p { color: #aebbd4; font-size: 18px; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.02em; }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); background: var(--card); }
+
+    .theme-btn, .btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .theme-btn:hover, .btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--primary) 55%, var(--card-border)); }
+
+    .btn-primary {
+      color: #07111f;
+      border: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      font-weight: 800;
+    }
+
+    .hero { padding: 76px 0 42px; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 34px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      color: var(--primary);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.12); }
+
+    h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.12; margin: 20px 0 16px; letter-spacing: -0.04em; }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary), var(--primary-2), #f0abfc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 0 28px; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 34px; }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .stat strong { display: block; font-size: 24px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .avatar-card {
+      min-height: 330px;
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(102, 217, 239, 0.16), rgba(124, 140, 255, 0.10)),
+        var(--card);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.22);
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar {
+      width: 142px;
+      height: 142px;
+      border-radius: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      font-weight: 900;
+      color: #07111f;
+      background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+      box-shadow: 0 24px 60px rgba(102, 217, 239, 0.25);
+      z-index: 1;
+    }
+
+    .avatar-caption { position: absolute; bottom: 24px; color: var(--muted); font-size: 14px; }
+
+    section { padding: 54px 0; }
+
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 8px; letter-spacing: -0.03em; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
     .card {
-      margin-top: 32px;
-      padding: 28px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 20px;
-      background: rgba(255,255,255,.06);
+      padding: 24px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.10);
+    }
+
+    .card h3 { margin: 0 0 10px; font-size: 20px; }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--primary);
+      background: rgba(102, 217, 239, 0.10);
+      border: 1px solid rgba(102, 217, 239, 0.18);
+    }
+
+    .skill { margin-bottom: 18px; }
+    .skill-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 14px; }
+    .skill-top span:last-child { color: var(--muted); }
+    .bar { height: 9px; border-radius: 999px; background: rgba(128, 148, 184, 0.18); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--primary-2)); }
+
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-btn[aria-pressed="true"] { color: #07111f; background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-color: transparent; font-weight: 800; }
+
+    .project-card { display: flex; flex-direction: column; min-height: 250px; }
+    .project-card.hidden { display: none; }
+    .project-status { margin-top: auto; padding-top: 16px; color: var(--muted); font-size: 13px; }
+    .status-done { color: var(--success); }
+    .status-doing { color: var(--warning); }
+    .status-plan { color: var(--primary); }
+
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--card-border); }
+    .timeline-item { position: relative; margin-bottom: 22px; }
+    .timeline-item::before { content: ""; position: absolute; left: -23px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 5px rgba(102,217,239,0.12); }
+    .timeline-item time { color: var(--primary); font-size: 13px; font-weight: 700; }
+    .timeline-item h3 { margin: 5px 0 6px; font-size: 18px; }
+    .timeline-item p { margin: 0; color: var(--muted); }
+
+    .interactive-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; }
+
+    .checkin-box { text-align: center; }
+    .checkin-number { font-size: 54px; font-weight: 900; line-height: 1; margin: 18px 0 8px; color: var(--primary); }
+    .checkin-tip { color: var(--muted); margin-bottom: 20px; }
+
+    .quiz-progress { height: 8px; background: rgba(128,148,184,0.18); border-radius: 999px; overflow: hidden; margin: 18px 0; }
+    .quiz-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width .25s; }
+    .quiz-question { font-size: 20px; font-weight: 800; margin: 0 0 18px; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      text-align: left;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, transform .18s;
+    }
+    .option:hover:not(:disabled) { transform: translateX(3px); border-color: var(--primary); }
+    .option.correct { border-color: var(--success); background: rgba(74,222,128,0.14); }
+    .option.wrong { border-color: var(--danger); background: rgba(251,113,133,0.14); }
+    .option:disabled { cursor: default; }
+    .explain { margin: 16px 0 0; padding: 14px; border-left: 3px solid var(--primary); border-radius: 12px; background: rgba(102,217,239,0.08); color: var(--muted); font-size: 14px; }
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+    .score { font-weight: 900; color: var(--primary); }
+
+    .contact-list { display: grid; gap: 12px; }
+    .contact-item { display: flex; justify-content: space-between; gap: 16px; padding: 15px 17px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); }
+    .contact-item span { color: var(--muted); }
+    .contact-item a { color: var(--primary); font-weight: 700; word-break: break-all; }
+
+    footer { padding: 34px 0 48px; color: var(--muted); text-align: center; font-size: 14px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .interactive-grid { grid-template-columns: 1fr; }
+      .avatar-card { min-height: 260px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>你好，我是李子杰</h1>
-    <p>这是我的第一个个人网页，用来记录计算机学习、CTF 练习和项目实践。</p>
-    <section class="card">
-      <h2>学习方向</h2>
-      <p>Web 安全、CTF、Python、C 语言和 Linux 基础。</p>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">Z</span>
+        <span>子杰的安全学习站</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#about">关于</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#notes">笔记</a>
+        <a href="#interactive">互动</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题">切换主题</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span><span>计算机专业 · 网络安全方向</span></div>
+          <h1>你好，我是<span class="gradient-text">李子杰</span><br />正在把学习过程做成网站。</h1>
+          <p class="lead">这里记录我从计算机基础、Web 安全到 CTF 刷题的成长轨迹。页面包含项目筛选、学习打卡和安全知识小测，方便老师和同学快速了解我的学习内容。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">查看学习项目</a>
+            <a class="btn" href="#contact">联系我</a>
+          </div>
+          <div class="stats" aria-label="学习数据">
+            <div class="stat"><strong id="checkinHero">0</strong><span>累计打卡天数</span></div>
+            <div class="stat"><strong>进行中</strong><span>CTF 与 Web 安全</span></div>
+            <div class="stat"><strong>持续更新</strong><span>学习笔记与实践</span></div>
+          </div>
+        </div>
+        <div class="avatar-card" aria-label="个人头像占位">
+          <div class="avatar">李</div>
+          <div class="avatar-caption">保持好奇，持续练习</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>关于我</h2>
+          <p>一个正在系统学习网络安全的大一学生，喜欢把问题拆解、复现并写成笔记。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>学习方向</h3>
+            <p>当前重点是 Web 安全基础、HTTP 协议、常见漏洞原理、CTF Web 题入门，以及 Python、C 语言和 Linux 基础操作。</p>
+            <div class="tag-row">
+              <span class="tag">Web 安全</span>
+              <span class="tag">CTF</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Python</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>我的学习方法</h3>
+            <p>先理解原理，再动手复现；每完成一道题或一个实验，就整理成笔记。遇到报错时保留命令、截图和排查过程，而不是只复制答案。</p>
+            <div class="tag-row">
+              <span class="tag">动手实践</span>
+              <span class="tag">复盘记录</span>
+              <span class="tag">Git 版本管理</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>技能进度</h2>
+          <p>以下为当前自我评估，会随着练习持续更新。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="skill">
+              <div class="skill-top"><span>HTML / CSS / JavaScript</span><span>入门到能完成静态页面</span></div>
+              <div class="bar"><i style="width: 62%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Python 基础</span><span>语法、文件处理、简单脚本</span></div>
+              <div class="bar"><i style="width: 55%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>C 语言基础</span><span>变量、循环、函数与数组</span></div>
+              <div class="bar"><i style="width: 50%"></i></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="skill">
+              <div class="skill-top"><span>Linux 与命令行</span><span>文件、权限、进程与基础排查</span></div>
+              <div class="bar"><i style="width: 48%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Web 安全基础</span><span>HTTP、XSS、SQL 注入等概念</span></div>
+              <div class="bar"><i style="width: 42%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Git / GitHub Pages</span><span>提交、推送与静态网站部署</span></div>
+              <div class="bar"><i style="width: 45%"></i></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>学习项目</h2>
+          <p>按类别筛选，后续会把真实仓库、WriteUp 和截图补充进来。</p>
+        </div>
+        <div class="filters" role="group" aria-label="项目分类筛选">
+          <button class="btn filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="btn filter-btn" type="button" data-filter="web" aria-pressed="false">Web 开发</button>
+          <button class="btn filter-btn" type="button" data-filter="ctf" aria-pressed="false">CTF 刷题</button>
+          <button class="btn filter-btn" type="button" data-filter="tools" aria-pressed="false">工具脚本</button>
+        </div>
+        <div class="grid-3">
+          <article class="card project-card" data-category="web">
+            <h3>个人学习主页</h3>
+            <p>使用 HTML、CSS 和原生 JavaScript 制作，包含响应式布局、主题切换、项目筛选、学习打卡和知识测验。</p>
+            <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <div class="project-status"><span class="status-done">● 已完成初版</span></div>
+          </article>
+          <article class="card project-card" data-category="ctf">
+            <h3>CTF WriteUp 合集</h3>
+            <p>整理每道题的考点、抓包过程、利用思路、修复建议和踩坑记录，避免只保存最终答案。</p>
+            <div class="tag-row"><span class="tag">Web</span><span class="tag">Burp Suite</span><span class="tag">WriteUp</span></div>
+            <div class="project-status"><span class="status-doing">● 持续更新中</span></div>
+          </article>
+          <article class="card project-card" data-category="tools">
+            <h3>安全学习小工具</h3>
+            <p>计划用 Python 编写编码转换、请求整理、日志统计等小脚本，用来减少重复操作。</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">自动化</span><span class="tag">CLI</span></div>
+            <div class="project-status"><span class="status-plan">● 规划中</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <div class="section-head">
+          <h2>最近学习记录</h2>
+          <p>把学习过程按时间线沉淀下来，方便复习和展示。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <time>2026-12</time>
+            <h3>Git 版本管理与网站部署</h3>
+            <p>学习 init、add、commit、push、clone 等常用命令，并通过 GitHub Pages 或 Gitee Pages 发布静态网站。</p>
+          </div>
+          <div class="timeline-item">
+            <time>2026-12</time>
+            <h3>HTTP 与 Web 安全基础</h3>
+            <p>理解请求方法、状态码、请求头、Cookie/Session，以及 SQL 注入、XSS 等常见风险的基本原理。</p>
+          </div>
+          <div class="timeline-item">
+            <time>2026-11</time>
+            <h3>Python 与 C 语言练习</h3>
+            <p>完成循环、函数、数组、字符串处理等基础练习，并尝试把重复的文件处理操作写成脚本。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive">
+      <div class="container">
+        <div class="section-head">
+          <h2>互动小模块</h2>
+          <p>打卡数据保存在当前浏览器中；小测用于检验基础概念，不代表真实漏洞利用能力。</p>
+        </div>
+        <div class="interactive-grid">
+          <article class="card checkin-box">
+            <h3>今日学习打卡</h3>
+            <div class="checkin-number" id="checkinCount">0</div>
+            <p class="checkin-tip" id="checkinTip">今天还没有打卡，完成一段学习后记录一下。</p>
+            <button class="btn btn-primary" id="checkinBtn" type="button">完成今日打卡</button>
+          </article>
+
+          <article class="card">
+            <h3>网络安全基础小测</h3>
+            <div class="quiz-progress"><i id="quizProgress"></i></div>
+            <p class="quiz-question" id="quizQuestion">加载中...</p>
+            <div class="options" id="quizOptions"></div>
+            <p class="explain" id="quizExplain" hidden></p>
+            <div class="quiz-footer">
+              <span class="score" id="quizScore">得分：0 / 5</span>
+              <button class="btn" id="quizNext" type="button" hidden>下一题</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>联系方式</h2>
+          <p>部署前请把下面的占位信息替换成你自己的邮箱和仓库地址。</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span>邮箱</span>
+            <a href="mailto:your-email@example.com">your-email@example.com</a>
+          </div>
+          <div class="contact-item">
+            <span>GitHub</span>
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">https://github.com/your-username</a>
+          </div>
+          <div class="contact-item">
+            <span>Gitee</span>
+            <a href="https://gitee.com/your-username" target="_blank" rel="noopener noreferrer">https://gitee.com/your-username</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <div class="container">© 2026 李子杰 · 用 Git 记录每一次进步</div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===== 主题切换 ===== */
+      var themeToggle = document.getElementById("themeToggle");
+      var savedTheme = localStorage.getItem("site-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      themeToggle.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("site-theme", next);
+      });
+
+      /* ===== 项目筛选 ===== */
+      var filterButtons = document.querySelectorAll(".filter-btn");
+      var projectCards = document.querySelectorAll(".project-card");
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var filter = button.dataset.filter;
+          filterButtons.forEach(function (item) {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+          });
+          projectCards.forEach(function (card) {
+            var visible = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !visible);
+          });
+        });
+      });
+
+      /* ===== 学习打卡 ===== */
+      var checkinBtn = document.getElementById("checkinBtn");
+      var checkinCount = document.getElementById("checkinCount");
+      var checkinHero = document.getElementById("checkinHero");
+      var checkinTip = document.getElementById("checkinTip");
+
+      function todayText() {
+        return new Date().toLocaleDateString("zh-CN");
+      }
+
+      function renderCheckin() {
+        var data = JSON.parse(localStorage.getItem("study-checkin") || '{"count":0,"last":""}');
+        checkinCount.textContent = data.count;
+        checkinHero.textContent = data.count;
+        if (data.last === todayText()) {
+          checkinBtn.disabled = true;
+          checkinBtn.textContent = "今日已打卡";
+          checkinTip.textContent = "今天已经完成打卡，明天继续保持。";
+        } else {
+          checkinBtn.disabled = false;
+          checkinBtn.textContent = "完成今日打卡";
+          checkinTip.textContent = "今天还没有打卡，完成一段学习后记录一下。";
+        }
+      }
+
+      checkinBtn.addEventListener("click", function () {
+        var data = JSON.parse(localStorage.getItem("study-checkin") || '{"count":0,"last":""}');
+        if (data.last !== todayText()) {
+          data.count += 1;
+          data.last = todayText();
+          localStorage.setItem("study-checkin", JSON.stringify(data));
+        }
+        renderCheckin();
+      });
+      renderCheckin();
+
+      /* ===== 知识小测 ===== */
+      var questions = [
+        {
+          q: "HTTP 响应状态码 404 通常表示什么？",
+          options: ["服务器内部错误", "请求的资源不存在", "请求成功", "需要身份认证"],
+          answer: 1,
+          explain: "404 Not Found 表示服务器没有找到请求的资源。"
+        },
+        {
+          q: "预防 SQL 注入更推荐的做法是？",
+          options: ["把所有输入都删除", "使用参数化查询或预编译语句", "只在前端限制输入", "关闭数据库连接"],
+          answer: 1,
+          explain: "参数化查询会把 SQL 结构和用户输入分开，避免输入被解释成 SQL 命令。"
+        },
+        {
+          q: "HTTPS 相比 HTTP 主要增加了什么能力？",
+          options: ["更快的页面渲染", "加密传输和身份验证", "自动生成网页", "无需服务器"],
+          answer: 1,
+          explain: "HTTPS 通过 TLS/SSL 加密通信内容，并帮助验证服务器身份。"
+        },
+        {
+          q: "以下哪种密码习惯更安全？",
+          options: ["所有网站使用同一个密码", "把密码写在公开文档里", "使用足够长且不同的密码，并开启二次验证", "使用生日或 123456"],
+          answer: 2,
+          explain: "不同网站使用不同密码可以降低撞库风险，二次验证能进一步保护账号。"
+        },
+        {
+          q: "发现网站存在可利用漏洞时，最合适的做法是？",
+          options: ["公开扩散漏洞细节并尝试破坏", "在授权范围内验证，并通过合法渠道报告给厂商", "直接删除网站数据", "把漏洞卖给陌生人"],
+          answer: 1,
+          explain: "安全测试必须获得授权；发现漏洞后应负责任地披露，帮助修复而不是造成破坏。"
+        }
+      ];
+
+      var quizQuestion = document.getElementById("quizQuestion");
+      var quizOptions = document.getElementById("quizOptions");
+      var quizExplain = document.getElementById("quizExplain");
+      var quizNext = document.getElementById("quizNext");
+      var quizProgress = document.getElementById("quizProgress");
+      var quizScore = document.getElementById("quizScore");
+      var current = 0;
+      var score = 0;
+      var answered = false;
+      var finished = false;
+
+      function renderQuestion() {
+        answered = false;
+        var item = questions[current];
+        quizQuestion.textContent = (current + 1) + ". " + item.q;
+        quizExplain.hidden = true;
+        quizExplain.textContent = "";
+        quizNext.hidden = true;
+        quizProgress.style.width = (current / questions.length * 100) + "%";
+        quizOptions.innerHTML = "";
+
+        item.options.forEach(function (text, index) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "option";
+          button.textContent = text;
+          button.addEventListener("click", function () {
+            if (answered) return;
+            answered = true;
+            var buttons = quizOptions.querySelectorAll(".option");
+            buttons.forEach(function (btn, idx) {
+              btn.disabled = true;
+              if (idx === item.answer) btn.classList.add("correct");
+            });
+            if (index === item.answer) {
+              score += 1;
+            } else {
+              button.classList.add("wrong");
+            }
+            quizExplain.textContent = item.explain;
+            quizExplain.hidden = false;
+            quizScore.textContent = "得分：" + score + " / " + questions.length;
+            quizNext.hidden = false;
+            quizNext.textContent = current === questions.length - 1 ? "查看结果" : "下一题";
+          });
+          quizOptions.appendChild(button);
+        });
+      }
+
+      quizNext.addEventListener("click", function () {
+        if (finished) {
+          finished = false;
+          current = 0;
+          score = 0;
+          quizScore.textContent = "得分：0 / " + questions.length;
+          renderQuestion();
+          return;
+        }
+
+        if (current < questions.length - 1) {
+          current += 1;
+          renderQuestion();
+        } else {
+          finished = true;
+          quizQuestion.textContent = "本轮完成，你的得分是 " + score + " / " + questions.length + "。";
+          quizOptions.innerHTML = "";
+          quizExplain.textContent = score === questions.length
+            ? "基础概念掌握得不错，可以继续做授权范围内的练习和 WriteUp 整理。"
+            : "建议回顾 HTTP、SQL 注入、HTTPS 和安全测试授权相关内容。";
+          quizExplain.hidden = false;
+          quizProgress.style.width = "100%";
+          quizNext.textContent = "重新开始";
+          quizNext.hidden = false;
+        }
+      });
+
+      renderQuestion();
+    })();
+  </script>
 </body>
 </html>
