@@ -74,7 +74,7 @@ git commit -m "feat: 补充学习笔记和项目链接"
 4. 创建后执行：
 
 ```powershell
-git remote add origin https://github.com/你的用户名/personal-website.git
+git remote add origin https://github.com/li410212/first-try.git
 git push -u origin main
 ```
 
@@ -97,7 +97,7 @@ git push -u gitee main
 4. 等待 1～3 分钟，访问：
 
 ```text
-https://你的用户名.github.io/personal-website/
+https://li410212.github.io/first-try/
 ```
 
 ### Gitee Pages
@@ -117,9 +117,9 @@ https://你的用户名.github.io/personal-website/
 - [ ] 用手机流量或同学的电脑打开公网链接，确认不是只能在本机访问。
 - [ ] 截图首页、项目筛选或小测互动效果，至少上传 1～2 张。
 - [ ] 复制远程仓库地址，例如：
-  `https://github.com/你的用户名/personal-website`
+  `https://github.com/li410212/first-try`
 - [ ] 复制部署后的完整网址，例如：
-  `https://你的用户名.github.io/personal-website/`
+  `https://li410212.github.io/first-try/`
 - [ ] 把邮箱、GitHub/Gitee 用户名和项目链接替换成真实信息。
 
 ## 六、可继续完善的内容
